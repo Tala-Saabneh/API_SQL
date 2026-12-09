@@ -16,7 +16,6 @@ A lightweight RESTful API for managing courses, built with Java and the built-in
 - [Role-Based Access Control](#role-based-access-control)
 - [Pagination](#pagination)
 - [Postman Testing](#postman-testing)
-- [Screenshots](#screenshots)
 - [What I Learned](#what-i-learned)
 
 ---
