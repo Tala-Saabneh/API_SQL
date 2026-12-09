@@ -10,8 +10,7 @@ public class CoursePage {
     private long totalItems;
     private long totalPages;
 
-    public CoursePage(List<Course> items, int page, int size,
-                      long totalItems, long totalPages) {
+    public CoursePage(List<Course> items, int page, int size,long totalItems, long totalPages) {
         this.items = items;
         this.page = page;
         this.size = size;

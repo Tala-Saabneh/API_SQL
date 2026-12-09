@@ -10,36 +10,43 @@ import java.util.Properties;
 
 public class DatabaseConfig {
 
+    // Store the database configuration properties
     private static final Properties properties = new Properties();
 
+    // Load the database configuration
     static {
-        try (FileInputStream input =
-                     new FileInputStream("config/application.properties")) {
+        try (FileInputStream input =new FileInputStream("config/application.properties")) {
 
             properties.load(input);
 
         } catch (IOException e) {
-            throw new RuntimeException(
-                    "Could not load database configuration", e
+
+            throw new RuntimeException("Could not load database configuration", e
             );
         }
 
+        // Retrieve the database connection URL
         String url = properties.getProperty("db.url");
 
         if (url == null || url.isBlank()) {
-            throw new IllegalStateException(
-                    "Database URL is missing"
-            );
+            throw new IllegalStateException("Database URL is missing");
         }
     }
 
-public static Connection getConnection() throws SQLException {
+    // Create and return a connection to the database
+    public static Connection getConnection() throws SQLException {
+
         try {
-        Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+            // Load the SQL Server JDBC driver
+            Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+
         } catch (ClassNotFoundException e) {
-        throw new SQLException("SQL Server JDBC Driver was not found", e);
+
+            // Throw an SQL exception if the JDBC driver is unavailable
+            throw new SQLException("SQL Server JDBC Driver was not found", e);
         }
 
-    return DriverManager.getConnection(properties.getProperty("db.url"));
+        // Establish the database connection using the configured URL
+        return DriverManager.getConnection(properties.getProperty("db.url"));
     }
 }

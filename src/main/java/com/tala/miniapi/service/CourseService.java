@@ -21,6 +21,7 @@ public class CourseService {
         return repository.create(course);
     }
 
+
     // READ ONE
     public Course getCourseById(long id) throws SQLException {
         validateId(id);
