@@ -1,6 +1,3 @@
-import pypandoc, os
-
-readme = r'''# Mini Course API
 ### Java · Maven · JDBC · Microsoft SQL Server · Postman
 
 A lightweight RESTful API for managing courses, built with Java and the built-in `HttpServer` API. The project demonstrates a layered backend structure, SQL Server persistence through JDBC, API versioning, pagination, input validation, and role-based access control.
@@ -412,8 +409,6 @@ The API was manually verified using Postman. The Postman requests cover:
 
 [View Mini Course API Postman Documentation](https://cryosat-administrator-61239604-9909713.postman.co/workspace/6c4a4fcb-a59d-4db2-86e5-d949a1411076/documentation/60794730-504d-3e24-110f-467e-a541-72684480f9a2)
 
-> **Submission note:** The project submission requires an exported Postman Collection containing the manual verification requests. A documentation link is useful as supporting material, but should not be treated as a replacement for the exported collection unless the instructor approves it.
-
 ---
 ## What I Learned
 
@@ -446,6 +441,4 @@ The submission should include:
 - An exported Postman Collection containing the manual verification requests.
 
 '''
-out = "/mnt/data/README.md"
-pypandoc.convert_text(readme, "md", format="md", outputfile=out, extra_args=["--standalone"])
-print(f"Created: {out} ({os.path.getsize(out)} bytes)")
+
